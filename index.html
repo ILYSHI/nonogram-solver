@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Нонограмма — решатель</title>
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><h1>Нонограмма</h1><p>Решатель японских кроссвордов</p></div></div><div class="local"><span></span> Локальная обработка</div></header>
+  <main class="workspace">
+    <aside class="sidebar">
+      <section class="card setup"><div class="section-head"><h2>Скриншоты</h2><button id="clearFiles" class="icon-button" disabled>Очистить</button></div><p class="muted">Добавьте общий вид или фрагменты с пересечением.</p>
+        <label id="dropzone" class="dropzone" for="files"><span class="upload-icon">↑</span><strong>Выбрать файлы</strong><small>или перетащить JPEG / PNG сюда</small></label><input id="files" type="file" accept="image/*" multiple hidden>
+        <button id="demoNew" class="button secondary full">Пример 35 × 45 · 10 кадров</button><button id="demo" class="button secondary full">Пример 55 × 35 · 5 кадров</button>
+        <div id="fileList" class="files"></div>
+        <div class="divider"></div><h3>Размер кроссворда</h3><label class="auto-toggle"><input id="autoGeometry" type="checkbox" checked> Определять автоматически</label>
+        <div class="fields"><label>Столбцы<input id="width" type="number" min="1" max="100" placeholder="—"></label><label>Строки<input id="height" type="number" min="1" max="100" placeholder="—"></label></div>
+        <details id="marginDetails"><summary>Зоны подсказок</summary><div class="fields"><label>Слева и справа<input id="side" type="number" min="1" max="50" placeholder="—"></label><label>Сверху и снизу<input id="top" type="number" min="1" max="50" placeholder="—"></label></div><p class="hint">Определяются при склейке. Для ручной настройки отключите автоматический режим.</p></details>
+        <button id="recognize" class="button primary full" disabled>Распознать и решить</button>
+        <div id="importStatus" class="notice" role="status">Ожидаются скриншоты</div>
+        <details id="calibration" hidden><summary>Привязка кадров</summary><p class="hint">X и Y — экранные координаты верхнего левого угла игрового поля в пикселях. Они могут быть отрицательными.</p><div id="frameSettings"></div><button id="applyCalibration" class="button secondary full">Применить координаты</button></details>
+      </section>
+      <section class="card clues"><div class="section-head"><h2>Подсказки</h2><span id="clueCount" class="muted">—</span></div><p class="muted">Числа можно исправить вручную перед решением.</p><button id="editClues" class="button secondary full">Редактировать подсказки</button><button id="solve" class="button primary full" disabled>Найти решение и проверить</button><div id="solveStatus" class="notice" role="status">Ожидаются подсказки</div></section>
+    </aside>
+    <section class="content">
+      <div class="stats">
+        <article class="card stat"><span>Клеток отмечено</span><strong id="progressValue">—</strong><div class="track"><i id="progressBar"></i></div><small id="progressDetail">По всем кадрам</small></article>
+        <article class="card stat"><span>Закрашено верно</span><strong id="filledValue">—</strong><div class="track"><i id="filledBar"></i></div><small id="filledDetail">От полной картинки</small></article>
+        <article class="card stat"><span>Проверка</span><strong id="checkValue" class="status-result">—</strong><div id="checkDetail" class="stat-detail">Решение ещё не найдено</div></article>
+      </div>
+      <section class="card board-card">
+        <div class="board-header"><div><h2>Кроссворд</h2><p id="boardMeta" class="muted">Размер пока не определён</p></div><div class="board-tools"><label class="zoom-label">Масштаб <input id="zoom" type="range" min="8" max="32" value="18"><span id="zoomValue">18 px</span></label><button id="fit" class="icon-button" title="Вписать кроссворд в окно" disabled>Вписать</button><button id="download" class="icon-button" title="Скачать изображение" disabled>↓ PNG</button></div></div>
+        <div class="modes" role="group" aria-label="Режим отображения"><button data-mode="overlay" class="active">Наложение</button><button data-mode="screens">Скриншоты</button><button data-mode="solution">Решение</button><button data-mode="diff">Дифф</button></div>
+        <div id="boardScroll" class="board-scroll"><div id="emptyBoard" class="empty-board"><div class="empty-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Загрузите скриншоты</h3><p>После склейки здесь появится общее поле, решение и разметка расхождений.</p></div><canvas id="board" hidden aria-label="Кроссворд; щёлкните по клетке для просмотра"></canvas></div>
+        <div class="legend"><span><i class="swatch current"></i> Закрашено</span><span><i class="swatch cross">×</i> Отмечено пустым</span><span><i class="swatch add"></i> Закрасить</span><span><i class="swatch mark">×</i> Отметить пустым</span><span><i class="swatch error"></i> Ошибка</span></div>
+      </section>
+      <section class="card diff-card"><div class="section-head"><div><h2>Что исправить</h2><p id="diffSummary" class="muted">Список появится после проверки.</p></div><div class="diff-actions"><button id="export" class="button secondary" disabled>Скачать JSON</button></div></div><div id="selection" class="selection" hidden></div><div id="diffList" class="diff-list"></div></section>
+    </section>
+  </main>
+  <dialog id="clueDialog"><form method="dialog" id="clueForm"><div class="section-head"><div><h2>Подсказки кроссворда</h2><p class="muted">Проверьте числа и нажмите «Сохранить» у линии. 0 — пустая линия.</p></div><button class="icon-button" value="cancel" type="submit" formnovalidate>Закрыть</button></div><div class="clue-review-bar"><span id="clueReviewCount" class="muted"></span><span class="muted"><i class="clue-uncertain-dot"></i> Требует проверки</span></div><div class="clue-editors"><section><h3>Строки</h3><div id="rowInputs"></div></section><section><h3>Столбцы</h3><div id="colInputs"></div></section></div><div id="clueError" class="notice" role="alert"></div><footer><button class="button secondary" value="cancel" type="submit" formnovalidate>Закрыть</button><button class="button primary" id="saveClues" value="save" type="submit">Сохранить и проверить</button></footer></form></dialog>
+  <script src="solver.js?v=2"></script><script src="vision.js?v=2"></script><script src="templates.js?v=2"></script><script src="app.js?v=3"></script>
+</body>
+</html>
